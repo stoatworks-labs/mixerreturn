@@ -1,7 +1,7 @@
 # AGENTS.md — picking up the Phase 2 device cold
 
 Orientation for whoever continues this, human or model. The repo root's `AGENTS.md` covers
-the **plugin** (Phase 1, shipped, now v0.4.2). This file covers the **device** (Phase 2, not
+the **plugin** (Phase 1, shipped, now v0.4.3). This file covers the **device** (Phase 2, not
 working yet) and, more importantly, what has already been tried so it is not tried again.
 
 Read `README.md` in this directory first for the architecture. This file is about state,

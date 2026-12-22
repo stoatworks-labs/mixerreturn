@@ -179,12 +179,13 @@ summing bus, `mrhost` runs the same check through the built VST3 the way a host 
 
 ## Status
 
-v0.4.2. Since v0.3.0 there are prebuilt plugins for Windows and Linux alongside macOS, and a
+v0.4.3. Since v0.3.0 there are prebuilt plugins for Windows and Linux alongside macOS, and a
 Windows installer that no longer touches the system PATH (v0.4.1). v0.4.2 ramps send trim,
 output trim and mute across the block instead of stepping them once per block (at 256-sample
 blocks that was a zipper on a fader ridden live and a full-scale click on mute), makes the
 barrier converge on the instances actually being processed, and refuses a shared-memory region
-that's too short. The Phase 2 device in `device/`, rebuilt on libASPL in v0.4.0, now loads and
+that's too short. v0.4.3 lets the Mac standalone hear its input: earlier signed builds couldn't.
+The Phase 2 device in `device/`, rebuilt on libASPL in v0.4.0, now loads and
 passes audio in a test VM: since v0.4.1, what goes into its Sum ports comes back on its bus
 returns at the level it was sent. It doesn't wrap a real interface yet, and no host has been
 tested against it.
