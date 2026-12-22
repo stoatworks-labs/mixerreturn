@@ -207,6 +207,10 @@ copy `VST3\MixerReturn.vst3` into that VST3 folder yourself. The v0.4.2 installe
 the VST3 in `C:\Program Files\MixerReturn\VST3\` instead, where no host looks: move it across by
 hand, or run a newer installer, which clears that copy away.
 
+On macOS the standalone app asks for the microphone the first time it opens: that permission covers
+every audio input, an interface included. The plugin itself never asks. If you said no, the input is
+silent until you turn it on in System Settings → Privacy & Security → Microphone.
+
 ---
 
 ## Where this is going

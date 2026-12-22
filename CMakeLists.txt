@@ -57,6 +57,10 @@ juce_add_plugin(MixerReturn
     COPY_PLUGIN_AFTER_BUILD TRUE
     VST3_CATEGORIES "Fx" "Tools"
     AU_MAIN_TYPE "kAudioUnitType_Effect"
+    # The standalone opens an audio input. Without the usage string macOS never lets it hear one,
+    # and the fleet's signer keys the audio-input entitlement off this same string.
+    MICROPHONE_PERMISSION_ENABLED TRUE
+    MICROPHONE_PERMISSION_TEXT "MixerReturn passes the audio input you choose through its summing bus."
 )
 
 juce_generate_juce_header(MixerReturn)
@@ -68,6 +72,20 @@ target_sources(MixerReturn
         Source/PluginProcessor.cpp
         Source/PluginEditor.cpp
 )
+
+# macOS, the standalone only: ask for the microphone when the app starts. Never in the
+# plug-ins, where the permission belongs to the host.
+if(APPLE AND TARGET MixerReturn_Standalone)
+    target_sources(MixerReturn_Standalone PRIVATE
+        Source/Permissions/StoatworksPermissions.m
+        Source/Permissions/StandaloneMicrophone.m)
+    set_source_files_properties(Source/Permissions/StoatworksPermissions.m
+        Source/Permissions/StandaloneMicrophone.m
+        PROPERTIES COMPILE_OPTIONS -fobjc-arc)
+    target_link_libraries(MixerReturn_Standalone PRIVATE
+        "-framework AVFoundation" "-framework ApplicationServices"
+        "-framework CoreServices" "-framework Foundation")
+endif()
 
 target_compile_definitions(MixerReturn
     PUBLIC
